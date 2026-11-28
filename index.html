@@ -333,173 +333,80 @@
         </section>
 
         <!-- PAGE 3: BOOKING -->
-<form id="booking-form" class="lg:col-span-7 rounded-[24px] bg-white p-8 sm:p-10 border border-black/10" novalidate>
-    <div class="grid sm:grid-cols-2 gap-5 mb-5">
-        <div class="field">
-            <label for="b-in">Check-in</label>
-            <input type="date" id="b-in" required>
+<section id="booking" class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <!-- Heading -->
+        <div class="grid lg:grid-cols-2 gap-6 items-end mb-12">
+            <h2 class="font-display font-bold text-5xl sm:text-6xl tracking-tight">Book Your Stay</h2>
+            <p class="text-lg text-night/70 lg:max-w-md lg:justify-self-end">Pick your dates and send a request. The host will confirm within 24 hours.</p>
         </div>
-        <div class="field">
-            <label for="b-out">Check-out</label>
-            <input type="date" id="b-out" required>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Form -->
+            <form id="booking-form" class="lg:col-span-7 rounded-[24px] bg-white p-8 sm:p-10 border border-amber-100" style="box-shadow: var(--shadow-md)" novalidate>
+                <div class="grid sm:grid-cols-2 gap-5 mb-5">
+                    <div class="field">
+                        <label for="b-in">Check-in</label>
+                        <input type="date" id="b-in" required>
+                    </div>
+                    <div class="field">
+                        <label for="b-out">Check-out</label>
+                        <input type="date" id="b-out" required>
+                    </div>
+                </div>
+                <div class="field mb-5">
+                    <label for="b-guests">Guests</label>
+                    <select id="b-guests">
+                        <option value="1">1 guest</option>
+                        <option value="2" selected>2 guests</option>
+                        <option value="3">3 guests</option>
+                        <option value="4">4 guests</option>
+                    </select>
+                </div>
+                <div class="rule my-8"></div>
+                <div class="grid sm:grid-cols-2 gap-5 mb-5">
+                    <div class="field">
+                        <label for="b-name">Full name</label>
+                        <input type="text" id="b-name" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="b-email">Email</label>
+                        <input type="email" id="b-email" autocomplete="email" required>
+                    </div>
+                </div>
+                <div class="field mb-8">
+                    <label for="b-note">Message (optional)</label>
+                    <textarea id="b-note" placeholder="Arrival time, special requests…"></textarea>
+                </div>
+
+                <div id="form-status" role="status" aria-live="polite" class="mb-6 hidden px-5 py-4 rounded-2xl font-medium flex items-center gap-3"></div>
+
+                <button type="submit" class="btn btn-indigo w-full sm:w-auto">Send booking request <i class="fas fa-paper-plane text-sm" aria-hidden="true"></i></button>
+            </form>
+
+            <!-- Price box -->
+            <aside class="lg:col-span-5">
+                <div class="on-dark rounded-[24px] bg-night text-white p-8 sm:p-10 lg:sticky lg:top-24" style="box-shadow: var(--shadow-lg)">
+                    <h3 class="font-display font-semibold text-2xl mb-1">Your price</h3>
+                    <p class="text-sm text-white/60 mb-8">Updates as you choose your dates.</p>
+
+                    <dl class="space-y-4 text-white/85">
+                        <div class="flex justify-between gap-4"><dt id="sum-nights-label">€139 × 0 nights</dt><dd id="sum-nights" class="tabular font-semibold">€0</dd></div>
+                    </dl>
+                    <div class="h-px bg-white/15 my-6"></div>
+                    <div class="flex justify-between items-end">
+                        <span class="text-white/70">Total</span>
+                        <span id="sum-total" class="font-display font-bold text-4xl tabular text-mint-300">€0</span>
+                    </div>
+                    <p class="text-xs text-white/50 mt-6 leading-relaxed">Tourist tax is not included and is paid on arrival. Minimum stay: 2 nights. Free cancellation up to 7 days before check-in.</p>
+                </div>
+            </aside>
+
         </div>
     </div>
-    <div class="field mb-5">
-        <label for="b-guests">Guests</label>
-        <select id="b-guests">
-            <option value="1">1 guest</option>
-            <option value="2" selected>2 guests</option>
-            <option value="3">3 guests</option>
-            <option value="4">4 guests</option>
-        </select>
-    </div>
-    <div class="rule my-8"></div>
-    <div class="grid sm:grid-cols-2 gap-5 mb-5">
-        <div class="field">
-            <label for="b-name">Full name</label>
-            <input type="text" id="b-name" autocomplete="name" required>
-        </div>
-        <div class="field">
-            <label for="b-email">Email</label>
-            <input type="email" id="b-email" autocomplete="email" required>
-        </div>
-    </div>
-    <div class="field mb-8">
-        <label for="b-note">Message (optional)</label>
-        <textarea id="b-note" placeholder="Arrival time, special requests…"></textarea>
-    </div>
-
-    <div id="form-status" role="status" aria-live="polite" class="mb-6 hidden px-5 py-4 rounded-2xl font-medium flex items-center gap-3"></div>
-
-    <button type="submit" class="btn btn-indigo w-full sm:w-auto">Send booking request <i class="fas fa-paper-plane text-sm" aria-hidden="true"></i></button>
-</form>
-
-<aside class="lg:col-span-5">
-    <div class="on-dark rounded-[24px] bg-night text-white p-8 sm:p-10 lg:sticky lg:top-24" style="box-shadow: var(--shadow-lg)">
-        <h3 class="font-display font-semibold text-2xl mb-1">Your price</h3>
-        <p class="text-sm text-white/60 mb-8">Updates as you choose your dates.</p>
-
-        <dl class="space-y-4 text-white/85">
-            <div class="flex justify-between gap-4"><dt id="sum-nights-label">€139 × 0 nights</dt><dd id="sum-nights" class="tabular font-semibold">€0</dd></div>
-        </dl>
-        <div class="h-px bg-white/15 my-6"></div>
-        <div class="flex justify-between items-end">
-            <span class="text-white/70">Total</span>
-            <span id="sum-total" class="font-display font-bold text-4xl tabular text-mint-300">€0</span>
-        </div>
-        <p class="text-xs text-white/50 mt-6 leading-relaxed">Tourist tax is not included and is paid on arrival. Minimum stay: 2 nights. Free cancellation up to 7 days before check-in.</p>
-    </div>
-</aside>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    var NIGHTLY_PRICE = 139;
-    var CLEANING_FEE  = 0;
-    var MIN_NIGHTS    = 2;
-    var HOST_EMAIL    = 'your@email.com';                    // your email
-    var ICAL_URL      = 'https://YOUR-WORKER.workers.dev/';  // Booking.com calendar proxy (optional)
-
-    var $ = function (id) { return document.getElementById(id); };
-    var DAY = 86400000;
-    var toMs  = function (s) { return Date.parse(s + 'T00:00:00Z'); };
-    var toStr = function (ms) { return new Date(ms).toISOString().slice(0, 10); };
-    var eur   = function (n) { return '€' + n; };
-
-    var form   = $('booking-form');
-    var submit = form.querySelector('button[type="submit"]');
-    var status = $('form-status');
-    var blocked = new Set();
-
-    function parseICal(text) {
-        var set = new Set();
-        var unfolded = text.replace(/\r?\n[ \t]/g, '');
-        unfolded.split('BEGIN:VEVENT').slice(1).forEach(function (ev) {
-            var s = ev.match(/DTSTART[^:]*:(\d{4})(\d{2})(\d{2})/);
-            var e = ev.match(/DTEND[^:]*:(\d{4})(\d{2})(\d{2})/);
-            if (!s) return;
-            var start = toMs(s[1] + '-' + s[2] + '-' + s[3]);
-            var end   = e ? toMs(e[1] + '-' + e[2] + '-' + e[3]) : start + DAY;
-            for (var t = start; t < end; t += DAY) set.add(toStr(t));
-        });
-        return set;
-    }
-
-    function loadAvailability() {
-        if (!ICAL_URL || ICAL_URL.indexOf('YOUR-WORKER') !== -1) return;
-        fetch(ICAL_URL)
-            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-            .then(function (txt) { blocked = parseICal(txt); update(); })
-            .catch(function (err) { console.warn('Could not load availability calendar', err); });
-    }
-
-    function check() {
-        var inV = $('b-in').value, outV = $('b-out').value;
-        var nights = 0, error = '';
-        if (inV && outV) {
-            nights = Math.round((toMs(outV) - toMs(inV)) / DAY);
-            if (nights <= 0) { error = 'Check-out must be after check-in.'; nights = 0; }
-            else if (nights < MIN_NIGHTS) { error = 'Minimum stay is ' + MIN_NIGHTS + ' nights.'; }
-            else {
-                for (var t = toMs(inV); t < toMs(outV); t += DAY) {
-                    if (blocked.has(toStr(t))) { error = 'Sorry, the selected dates are not available. Please choose different dates.'; break; }
-                }
-            }
-        }
-        return { nights: nights, error: error };
-    }
-
-    function showStatus(msg, ok) {
-        status.textContent = msg;
-        status.classList.toggle('hidden', !msg);
-        status.style.background = ok ? '#e6f7ee' : '#fdeaea';
-        status.style.color      = ok ? '#14633a' : '#8a1f1f';
-    }
-
-    function update() {
-        var c = check();
-        var valid = c.nights >= MIN_NIGHTS && !c.error;
-        $('sum-nights-label').textContent = eur(NIGHTLY_PRICE) + ' × ' + c.nights + ' night' + (c.nights === 1 ? '' : 's');
-        $('sum-nights').textContent = eur(c.nights * NIGHTLY_PRICE);
-        $('sum-total').textContent  = eur(c.nights ? c.nights * NIGHTLY_PRICE + CLEANING_FEE : 0);
-        showStatus(c.error, false);
-        submit.disabled = !valid;
-        submit.style.opacity = valid ? '' : '0.55';
-        submit.style.cursor  = valid ? '' : 'not-allowed';
-    }
-
-    $('b-in').min = toStr(Date.now());
-    $('b-in').addEventListener('change', function () {
-        if ($('b-in').value) $('b-out').min = toStr(toMs($('b-in').value) + DAY);
-        if ($('b-out').value && $('b-out').value <= $('b-in').value) $('b-out').value = '';
-        update();
-    });
-    $('b-out').addEventListener('change', update);
-
-    form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var c = check();
-        if (c.error || c.nights < MIN_NIGHTS) { update(); return; }
-        if (!form.reportValidity()) return;
-        var total = c.nights * NIGHTLY_PRICE + CLEANING_FEE;
-        var body =
-            'Booking request\n\n' +
-            'Check-in: ' + $('b-in').value + '\n' +
-            'Check-out: ' + $('b-out').value + '\n' +
-            'Nights: ' + c.nights + '\n' +
-            'Guests: ' + $('b-guests').value + '\n' +
-            'Total: ' + eur(total) + ' (tourist tax not included)\n\n' +
-            'Name: ' + $('b-name').value + '\n' +
-            'Email: ' + $('b-email').value + '\n' +
-            'Message: ' + ($('b-note').value || '-') + '\n';
-        window.location.href = 'mailto:' + HOST_EMAIL + '?subject=' + encodeURIComponent('Booking request') + '&body=' + encodeURIComponent(body);
-        showStatus('Thank you! Your email app should open with the request. The host will confirm within 24 hours.', true);
-    });
-
-    update();
-    loadAvailability();
-});
-</script>
-
+</section>
         <!-- PAGE 5: HOST -->
         <section id="page-host" class="page-section">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
