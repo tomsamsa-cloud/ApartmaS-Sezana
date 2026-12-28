@@ -619,6 +619,21 @@
             $('b-out').addEventListener('change', updateSummary);
 
         const BOOKING_URL = 'https://www.booking.com/hotel/si/apartma-s.sl.html';
+            $('booking-form').addEventListener('submit', e => {
+                e.preventDefault();
+                const n = updateSummary();
+                if (!$('b-in').value || !$('b-out').value) return showStatus('Please choose your check-in and check-out dates.', false);
+                if (n < MIN_NIGHTS) return showStatus(`The minimum stay is ${MIN_NIGHTS} nights.`, false);
+
+                const params = new URLSearchParams({
+                    checkin: $('b-in').value,
+                    checkout: $('b-out').value,
+                    group_adults: $('b-guests').value,
+                    group_children: 0,
+                    no_rooms: 1
+                });
+                window.location.href = `${BOOKING_URL}?${params}`;
+            });
             updateSummary();
         }
     </script>
