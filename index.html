@@ -207,7 +207,7 @@
                                 <span class="font-display font-semibold text-lg group-hover:text-indigo-500 transition-colors">Find us <i class="fas fa-arrow-right text-sm ml-1 transition-transform group-hover:translate-x-1" aria-hidden="true"></i></span>
                             </button>
                             <button onclick="navigateTo('booking')" class="group text-left">
-                                <span class="block text-sm text-muted mb-1">From €85 / night</span>
+                                <span class="block text-sm text-muted mb-1">From €146 / night</span>
                                 <span class="font-display font-semibold text-lg group-hover:text-indigo-500 transition-colors">Book your dates <i class="fas fa-arrow-right text-sm ml-1 transition-transform group-hover:translate-x-1" aria-hidden="true"></i></span>
                             </button>
                         </div>
@@ -337,7 +337,7 @@
 
                 <header class="grid lg:grid-cols-2 gap-6 items-end mb-12">
                     <h2 class="font-display font-bold text-4xl sm:text-6xl leading-[1.02]">Book Your Stay</h2>
-                    <p class="text-lg text-muted lg:max-w-md lg:justify-self-end">Pick your dates and send a request. The host will confirm within 24 hours.</p>
+                    <p class="text-lg text-muted lg:max-w-md lg:justify-self-end">Pick your dates and complete your reservation on Booking.com.</p>
                 </header>
 
                 <div class="grid lg:grid-cols-12 gap-8 items-start">
@@ -359,19 +359,10 @@
                                 <option value="6">6 guests</option>
                             </select>
                         </div>
-                        <div class="rule my-8"></div>
-                        <div class="grid sm:grid-cols-2 gap-5 mb-5">
-                            <div class="field"><label for="b-name">Full name</label><input type="text" id="b-name" autocomplete="name" required></div>
-                            <div class="field"><label for="b-email">Email</label><input type="email" id="b-email" autocomplete="email" required></div>
-                        </div>
-                        <div class="field mb-8">
-                            <label for="b-note">Message (optional)</label>
-                            <textarea id="b-note" placeholder="Arrival time, special requests…"></textarea>
-                        </div>
-
+                        
                         <div id="form-status" role="status" aria-live="polite" class="hidden"></div>
 
-                        <button type="submit" class="btn btn-indigo w-full sm:w-auto">Send booking request <i class="fas fa-paper-plane text-sm" aria-hidden="true"></i></button>
+                        <button type="submit" class="btn btn-indigo w-full sm:w-auto">Continue on Booking.com <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i></button>
                     </form>
 
                     <!-- Price box -->
@@ -381,7 +372,7 @@
                             <p class="text-sm text-white/60 mb-8">Updates as you choose your dates.</p>
 
                             <dl class="space-y-4 text-white/85">
-                                <div class="flex justify-between gap-4"><dt id="sum-nights-label">€85 × 0 nights</dt><dd id="sum-nights" class="tabular font-semibold">€0</dd></div>
+                                <div class="flex justify-between gap-4"><dt id="sum-nights-label">€146 × 0 nights</dt><dd id="sum-nights" class="tabular font-semibold">€0</dd></div>
                             </dl>
                             <div class="h-px bg-white/15 my-6"></div>
                             <div class="flex justify-between items-end">
@@ -417,7 +408,7 @@
                 </div>
 
                 <div class="mt-10 flex justify-center">
-                    <a class="btn btn-indigo" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Apartma+S,+Se%C5%BEana/@45.7062479,13.9098621,16.25z/data=!4m6!3m5!1s0x477b3f00755beddf:0x6f9e8ef5ace12d7d!8m2!3d45.7073032!4d13.9202059!16s%2Fg%2F11lf8g94mc?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D+Slovenia"><i class="fas fa-route" aria-hidden="true"></i>Get directions</a>
+                    <a class="btn btn-indigo" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=45.7073032,13.9202059"><i class="fas fa-route" aria-hidden="true"></i>Get directions</a>
                 </div>
             </div>
         </section>
@@ -627,30 +618,7 @@
             });
             $('b-out').addEventListener('change', updateSummary);
 
-            $('booking-form').addEventListener('submit', e => {
-                e.preventDefault();
-                const n = updateSummary();
-                const name = $('b-name').value.trim();
-                const email = $('b-email').value.trim();
-
-                if (!$('b-in').value || !$('b-out').value) return showStatus('Please choose your check-in and check-out dates.', false);
-                if (n < MIN_NIGHTS) return showStatus(`The minimum stay is ${MIN_NIGHTS} nights.`, false);
-                if (!name) return showStatus('Please enter your name.', false);
-                if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return showStatus('Please enter a valid email address.', false);
-
-                const total = n * PRICE_PER_NIGHT;
-                const body = [
-                    `Name: ${name}`, `Email: ${email}`,
-                    `Check-in: ${$('b-in').value}`, `Check-out: ${$('b-out').value}`,
-                    `Nights: ${n}`, `Guests: ${$('b-guests').value}`,
-                    `Estimated total: ${eur(total)}`, '', $('b-note').value.trim()
-                ].join('\n');
-
-                showStatus('Thank you! Your email app will open so you can send the request.', true);
-                // No server is needed: this opens the guest's email app with the request filled in.
-                // To send requests automatically, connect this form to a service such as Formspree.
-                window.location.href = `mailto:${HOST_EMAIL}?subject=${encodeURIComponent('Booking request: ' + $('b-in').value + ' to ' + $('b-out').value)}&body=${encodeURIComponent(body)}`;
-            });
+        const BOOKING_URL = 'https://www.booking.com/hotel/si/apartma-s.sl.html';
             updateSummary();
         }
     </script>
