@@ -510,8 +510,7 @@
 
     <script>
         /* ============ Settings (edit these) ============ */
-        const PRICE_PER_NIGHT = 85;   // EUR
-        const CLEANING_FEE = 30;      // EUR
+        const PRICE_PER_NIGHT = 146;   // EUR
         const MIN_NIGHTS = 2;
         const HOST_EMAIL = 'host@example.com';
 
@@ -600,11 +599,10 @@
         function updateSummary() {
             const n = Math.max(0, nightsBetween($('b-in').value, $('b-out').value));
             const stay = n * PRICE_PER_NIGHT;
-            const clean = n > 0 ? CLEANING_FEE : 0;
             $('sum-nights-label').textContent = `${eur(PRICE_PER_NIGHT)} × ${n} night${n === 1 ? '' : 's'}`;
             $('sum-nights').textContent = eur(stay);
             $('sum-clean').textContent = eur(clean);
-            $('sum-total').textContent = eur(stay + clean);
+            $('sum-total').textContent = eur(stay);
             return n;
         }
 
@@ -642,7 +640,7 @@
                 if (!name) return showStatus('Please enter your name.', false);
                 if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return showStatus('Please enter a valid email address.', false);
 
-                const total = n * PRICE_PER_NIGHT + CLEANING_FEE;
+                const total = n * PRICE_PER_NIGHT;
                 const body = [
                     `Name: ${name}`, `Email: ${email}`,
                     `Check-in: ${$('b-in').value}`, `Check-out: ${$('b-out').value}`,
