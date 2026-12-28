@@ -601,7 +601,6 @@
             const stay = n * PRICE_PER_NIGHT;
             $('sum-nights-label').textContent = `${eur(PRICE_PER_NIGHT)} × ${n} night${n === 1 ? '' : 's'}`;
             $('sum-nights').textContent = eur(stay);
-            $('sum-clean').textContent = eur(clean);
             $('sum-total').textContent = eur(stay);
             return n;
         }
